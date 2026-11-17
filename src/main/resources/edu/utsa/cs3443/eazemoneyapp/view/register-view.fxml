@@ -35,7 +35,7 @@
                         <Label fx:id="errorLabel" styleClass="auth-error" stylesheets="@../css/style.css" visible="false" wrapText="true" />
                   <Label fx:id="usernameField1" layoutX="34.0" layoutY="153.0" styleClass="auth-label" stylesheets="@../css/style.css" text="DIsplay Name" />
                   <TextField fx:id="displayNameField" layoutX="34.0" layoutY="209.0" promptText="e.g jdoe" />
-                        <Label fx:id="usernameField" styleClass="auth-label" stylesheets="@../css/style.css" text="Username" />
+                        <Label styleClass="auth-label" stylesheets="@../css/style.css" text="Username" />
                         <TextField fx:id="usernameField" promptText="e.g jdoe" />
                         <Label styleClass="auth-label" stylesheets="@../css/style.css" text="Password" />
                         <PasswordField fx:id="passwordField" onAction="#onSignIn" />
