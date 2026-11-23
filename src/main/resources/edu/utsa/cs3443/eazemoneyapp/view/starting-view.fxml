@@ -38,7 +38,7 @@
                   <Label styleClass="landing-note" text="No bank login needed. Everything is saved as local files you control." wrapText="true" />
                </children>
             </VBox>
-            <ImageView fx:id="previewImage" fitWidth="420.0" opacity="0.6" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitWidth="420.0" opacity="0.6" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/dashboard-preview.png" />
                </image>
