@@ -7,12 +7,6 @@ public final class InputValidator {
 
     /**
      *
-     */
-    private InputValidator() {
-    }
-
-    /**
-     *
      * @param username
      */
     public static void checkUsername(String username) {
