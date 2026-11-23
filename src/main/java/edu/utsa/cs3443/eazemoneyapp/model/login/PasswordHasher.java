@@ -14,9 +14,6 @@ public final class PasswordHasher {
     private static final int SALT_BYTES = 16;
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    private PasswordHasher() {
-    }
-
     /**
      * Creates a new random salt.
      * @return 16 random bytes as a 32-character lowercase hex string
