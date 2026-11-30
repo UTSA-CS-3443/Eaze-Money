@@ -24,13 +24,13 @@ public class StartingController extends BaseController {
     /** Shows the Terms of Service in a popup. */
     @FXML
     private void onTerms() {
-        Dialogs.showInfo("Terms of Service", "Eaze Money is a class project for CS3443. Use it to track your own spending, it gives no financial advice.");
+        Dialogs.showTerms();
     }
 
     /** Shows the Privacy Policy in a popup. */
     @FXML
     private void onPrivacy() {
-        Dialogs.showInfo("Privacy Policy", "All your data is saved as files on this computer. Nothing is sent to the internet.");
+        Dialogs.showPrivacy();
     }
 
     /**

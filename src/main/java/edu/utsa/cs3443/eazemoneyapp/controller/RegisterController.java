@@ -73,7 +73,7 @@ public class RegisterController extends BaseController {
             passwordField.clear();
             confirmPasswordField.clear();
         } catch (IOException e) {
-            showError("Could not save your account. Please try again");
+            showError("Could not save your account. Please try again.");
         }
     }
 

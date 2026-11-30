@@ -24,7 +24,6 @@ public class LoginController extends BaseController {
 
     /**
      * Shows an error message under the form.
-     *
      * @param message the text to show
      */
     @FXML private void showFormError(String message) {
@@ -58,7 +57,7 @@ public class LoginController extends BaseController {
             Account account = manager.authenticate(username, password);
 
             if (account == null) {
-                showFormError("Incorrect username or password");
+                showFormError("Incorrect username or password.");
                 passwordField.clear();
                 return;
             }

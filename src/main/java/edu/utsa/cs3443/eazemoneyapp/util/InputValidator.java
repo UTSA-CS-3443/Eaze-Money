@@ -66,7 +66,7 @@ public final class InputValidator {
             throw new IllegalArgumentException("Display name is too long.");
 
         if(!name.matches("[A-Za-z.'-]+")) {
-            throw new IllegalArgumentException("Display name can only contains letters, periods, apostrophes, hyphens");
+            throw new IllegalArgumentException("Display name can only contain letters, periods, apostrophes, hyphens");
         }
     }
 }

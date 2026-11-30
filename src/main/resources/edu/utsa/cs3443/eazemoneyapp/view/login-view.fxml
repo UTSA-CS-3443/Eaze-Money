@@ -21,8 +21,8 @@
                </image>
             </ImageView>
             <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
-            <Label styleClass="auth-brand-title" stylesheets="@../css/style.css" text="Welcome back." wrapText="true" />
-            <Label styleClass="auth-brand-text" stylesheets="@../css/style.css" text="Sign in to pick up where you left off." wrapText="true" />
+            <Label styleClass="auth-brand-title" text="Welcome back." wrapText="true" />
+            <Label styleClass="auth-brand-text" text="Sign in to pick up where you left off." wrapText="true" />
          </children>
       </VBox>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
@@ -30,12 +30,12 @@
             <VBox maxWidth="400.0" spacing="14.0" styleClass="auth-form" stylesheets="@../css/style.css">
                <children>
                   <Hyperlink onAction="#onBack" text="← Back" />
-                  <Label styleClass="auth-title" stylesheets="@../css/style.css" text="Sign in" />
-                  <Label styleClass="auth-subtitle" stylesheets="@../css/style.css" text="Use the username and password you registered with" wrapText="true" />
-                  <Label fx:id="errorLabel" styleClass="auth-error" stylesheets="@../css/style.css" visible="false" wrapText="true" />
-                  <Label styleClass="auth-label" stylesheets="@../css/style.css" text="Username" />
+                  <Label styleClass="auth-title" text="Sign in" />
+                  <Label styleClass="auth-subtitle" text="Use the username and password you registered with" wrapText="true" />
+                  <Label fx:id="errorLabel" styleClass="auth-error"  visible="false" wrapText="true" />
+                  <Label styleClass="auth-label"  text="Username" />
                   <TextField fx:id="usernameField" promptText="e.g jdoe" />
-                  <Label styleClass="auth-label" stylesheets="@../css/style.css" text="Password" />
+                  <Label styleClass="auth-label" text="Password" />
                   <PasswordField fx:id="passwordField" onAction="#onSignIn" />
                   <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
                      <children>

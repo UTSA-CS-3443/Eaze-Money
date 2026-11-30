@@ -57,7 +57,7 @@ public class ForgotPasswordController extends BaseController {
                 confirmPasswordField.clear();
                 return;
             }
-            Dialogs.showInfo("Password has updated. Please sign in with your new password.");
+            Dialogs.showInfo("Your password has been updated. Please sign in with your new password.");
             Navigator.showPage(Page.LOGIN);
 
         } catch (IOException e) {

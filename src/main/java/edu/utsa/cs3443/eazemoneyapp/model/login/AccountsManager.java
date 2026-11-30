@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -75,7 +76,7 @@ public class AccountsManager {
             }
             while (scanner.hasNextLine()) {
                 line = scanner.nextLine();
-                account = convertCsvToAccount(line, DELIMITER);
+                account = convertCsvToAccount(line);
                 if(account != null) {
                     accounts.add(account);
                 }
@@ -93,7 +94,7 @@ public class AccountsManager {
             bw.write(HEADER);
             bw.newLine();
             for (Account account : accounts) {
-                bw.write(convertAccountToCsv(account, DELIMITER));
+                bw.write(convertAccountToCsv(account));
                 bw.newLine();
             }
         }
@@ -103,26 +104,27 @@ public class AccountsManager {
      * Turns an account into one CSV row (8 columns, same order as {@link #HEADER}).
      *
      * @param account   the account to convert
-     * @param delimiter the column separator
      * @return the CSV row, without a line break
      */
-    private String convertAccountToCsv(Account account,  String delimiter) {
+    private String convertAccountToCsv(Account account) {
         return account.getUserID() + DELIMITER + account.getUsername()  + DELIMITER + account.getPasswordHash() + DELIMITER + account.getSalt() + DELIMITER + account.getDisplayName() + DELIMITER + account.getCurrency() + DELIMITER + account.getCreatedDate() + DELIMITER + account.isOnboardingComplete();
     }
 
     /**
      * Turns one CSV row into an account.
-     *
      * @param line      one row of accounts.csv
-     * @param delimiter the column separator
      * @return the account, or null if the row does not have exactly 8 columns
      */
-    private Account convertCsvToAccount(String line, String delimiter) {
-        String[] fields = line.trim().split(DELIMITER);
-        if (fields.length != 8) {
+    private Account convertCsvToAccount(String line) {
+        try {
+            String[] fields = line.trim().split(DELIMITER);
+            if (fields.length != 8) {
+                return null;
+            }
+            return new Account(fields[0], fields[1], fields[2], fields[3], fields[4], fields[5], LocalDate.parse(fields[6]), Boolean.parseBoolean(fields[7]));
+        } catch (DateTimeParseException e){
             return null;
         }
-        return new Account(fields[0], fields[1], fields[2], fields[3], fields[4], fields[5], LocalDate.parse(fields[6]), Boolean.parseBoolean(fields[7]));
     }
 
     /*
@@ -152,17 +154,11 @@ public class AccountsManager {
      * @return true if an account already uses this username
      */
     public boolean isAccountExist(String username){
-        for (Account a : accounts) {
-            if (a.getUsername().equalsIgnoreCase(username)) {
-                return true;
-            }
-        }
-        return false;
+        return findByUsername(username) != null;
     }
 
     /**
      * Checks a username and password for the Sign in screen.
-     *
      * @param username the username the user typed
      * @param password the password the user typed
      * @return the signed-in account, or null if the username does not exist or the password is wrong

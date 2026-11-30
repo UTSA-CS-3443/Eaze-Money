@@ -65,7 +65,7 @@ public class OnboardingController extends BaseController {
 
         String walletName = walletNameField.getText().trim();
         if (walletName.isEmpty()) {
-            showFormError("Please enter a wallet name");
+            showFormError("Please enter a wallet name.");
             return;
         }
 
@@ -73,7 +73,7 @@ public class OnboardingController extends BaseController {
         try {
             balance = Double.parseDouble(balanceField.getText().trim().replace(",",""));
         } catch (NumberFormatException e) {
-            showFormError("Enter a number, e.g 2,000");
+            showFormError("Enter a number, e.g 2,000.");
             return;
         }
 
@@ -99,7 +99,7 @@ public class OnboardingController extends BaseController {
             new AccountsManager().completeOnboarding(Session.getUserID());
             Navigator.showPage(Page.DASHBOARD);
         } catch (IOException e) {
-            showError("Could not save. Please try again");
+            showError("Could not save. Please try again.");
         }
     }
 
