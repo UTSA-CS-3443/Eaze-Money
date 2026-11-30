@@ -3,6 +3,7 @@ package edu.utsa.cs3443.eazemoneyapp.controller;
 import edu.utsa.cs3443.eazemoneyapp.Session;
 import edu.utsa.cs3443.eazemoneyapp.model.login.Account;
 import edu.utsa.cs3443.eazemoneyapp.model.login.AccountsManager;
+import edu.utsa.cs3443.eazemoneyapp.util.Dialogs;
 import edu.utsa.cs3443.eazemoneyapp.util.Navigator;
 import edu.utsa.cs3443.eazemoneyapp.util.Page;
 import javafx.fxml.FXML;
@@ -74,6 +75,18 @@ public class RegisterController extends BaseController {
         } catch (IOException e) {
             showError("Could not save your account. Please try again");
         }
+    }
+
+    /** Shows the Terms of Service in a popup. */
+    @FXML
+    private void onTerms() {
+        Dialogs.showInfo("Terms of Service", "Eaze Money is a class project for CS3443. Use it to track your own spending, it gives no financial advice.");
+    }
+
+    /** Shows the Privacy Policy in a popup. */
+    @FXML
+    private void onPrivacy() {
+        Dialogs.showInfo("Privacy Policy", "All your data is saved as files on this computer. Nothing is sent to the internet.");
     }
 
     /**

@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.Hyperlink?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1100.0" styleClass="auth-page" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.RegisterController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1100.0" styleClass="auth-page" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.RegisterController">
     <children>
         <VBox alignment="CENTER" minWidth="300.0" prefHeight="300.0" prefWidth="380.0" spacing="16.0" styleClass="auth-brand" stylesheets="@../css/style.css">
             <children>
@@ -45,9 +37,9 @@
                   <HBox>
                      <children>
                         <CheckBox fx:id="agreeBox" mnemonicParsing="false" text="I agree to the " />
-                        <Hyperlink text="Terms of Services" />
+                        <Hyperlink onAction="#onTerms" text="Terms of Service" />
                         <Label styleClass="auth-hint" stylesheets="@../css/style.css" text=" and " />
-                        <Hyperlink text=" Privacy Policy" />
+                        <Hyperlink onAction="#onPrivacy" text=" Privacy Policy" />
                      </children>
                   </HBox>
                         <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onRegister" styleClass="button-primary" stylesheets="@../css/style.css" text="Create Account" />
