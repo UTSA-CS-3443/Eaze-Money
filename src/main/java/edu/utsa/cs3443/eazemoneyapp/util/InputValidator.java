@@ -1,13 +1,18 @@
 package edu.utsa.cs3443.eazemoneyapp.util;
 
 /**
- *
+ * Checks what the user typed on the Create account and Forgot password screens.
+ * <p>
+ * Each method returns normally when the input is valid and throws an
+ * {@link IllegalArgumentException} whose message can be shown to the user when it is not.
  */
 public final class InputValidator {
 
     /**
+     * Checks a username: required, 3 to 20 characters, letters and numbers only.
      *
-     * @param username
+     * @param username the username the user typed
+     * @throws IllegalArgumentException if the username breaks one of the rules
      */
     public static void checkUsername(String username) {
         if(username == null || username.isBlank())
@@ -21,9 +26,12 @@ public final class InputValidator {
     }
 
     /**
+     * Checks a new password: required, at least 8 characters, no spaces,
+     * at least one letter and one number, and the same as the confirmation.
      *
-     * @param password
-     * @param confirmedPassword
+     * @param password          the password the user typed
+     * @param confirmedPassword the password typed again in the confirm field
+     * @throws IllegalArgumentException if the password breaks one of the rules or the two do not match
      */
     public static void checkPassword(String password, String confirmedPassword) {
         if(password == null || password.isBlank())
@@ -41,9 +49,13 @@ public final class InputValidator {
         if(!password.equals(confirmedPassword))
             throw new IllegalArgumentException("Passwords do not match.");
     }
+
     /**
+     * Checks a display name: required, at most 30 characters, one word made of
+     * letters, periods, apostrophes or hyphens (e.g. "John", "O'Neil", "Mary-Ann").
      *
-     * @param displayName
+     * @param displayName the display name the user typed
+     * @throws IllegalArgumentException if the display name breaks one of the rules
      */
     public static void checkDisplayName(String displayName) {
         if(displayName == null || displayName.isBlank())

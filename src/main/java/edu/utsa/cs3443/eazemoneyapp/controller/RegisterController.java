@@ -13,6 +13,10 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
+/**
+ * Controller for the Create account page ({@code register-view.fxml}).
+ * Creates a new account, signs the user in and opens the First wallet page.
+ */
 public class RegisterController extends BaseController {
     @FXML private TextField displayNameField;
     @FXML private TextField usernameField;
@@ -21,21 +25,34 @@ public class RegisterController extends BaseController {
     @FXML private CheckBox agreeBox;
     @FXML private Label errorLabel;
 
+    /**
+     * Shows an error message under the form.
+     *
+     * @param message the text to show
+     */
     @FXML private void showFormError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
         errorLabel.setManaged(true);
     }
 
+    /** Hides the error message so it takes no space. */
     @FXML private void hideFormError() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /** Opens the Sign in page ("Sign in" link). */
     @FXML private void onSignIn() {
         Navigator.showPage(Page.LOGIN);
     }
 
+    /**
+     * Creates the account ("Create Account" button).
+     * The user must tick the agree box first. On success, the new account is saved in
+     * {@link Session} and the First wallet page opens. If an input is invalid, the reason
+     * is shown and both password fields are cleared.
+     */
     @FXML private void onRegister() {
         hideFormError();
 
@@ -58,6 +75,10 @@ public class RegisterController extends BaseController {
             showError("Could not save your account. Please try again");
         }
     }
+
+    /**
+     * Called every time the Create account page is shown. Clears the form.
+     */
     @Override
     public void onShow() {
         displayNameField.clear();

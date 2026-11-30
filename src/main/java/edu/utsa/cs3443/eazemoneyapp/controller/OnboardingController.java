@@ -17,6 +17,11 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
+/**
+ * Controller for the First wallet page ({@code onboarding-view.fxml}), shown once after a
+ * new account is created. The user can add wallets with a starting balance, then continue
+ * to the Dashboard. Adding a wallet is optional.
+ */
 public class OnboardingController extends BaseController {
     @FXML private Label welcomeLabel;
     @FXML private Label walletCountLabel;
@@ -25,19 +30,31 @@ public class OnboardingController extends BaseController {
     @FXML private TextField walletNameField;
     @FXML private TextField balanceField;
 
+    /** Wallets of the signed-in user, saved to {@code data/<userId>/wallets.csv}. */
     private final WalletList wallets = new WalletList();
 
+    /**
+     * Shows an error message under the form.
+     *
+     * @param message the text to show
+     */
     @FXML private void showFormError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
         errorLabel.setManaged(true);
     }
 
+    /** Hides the error message so it takes no space. */
     @FXML private void hideFormError() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /**
+     * Adds a wallet ("Add wallet" button).
+     * The name must not be empty and the balance must be a number (commas are allowed, e.g. 2,000).
+     * The wallet is saved right away, the list is refreshed and the form is cleared.
+     */
     @FXML private void onAddWallet() {
         hideFormError();
 
@@ -68,6 +85,10 @@ public class OnboardingController extends BaseController {
         walletNameField.requestFocus();
     }
 
+    /**
+     * Finishes onboarding ("Continue to dashboard" button): marks the account as onboarded
+     * in accounts.csv and opens the Dashboard. Works even if no wallet was added.
+     */
     @FXML private void onContinue() {
         try {
             new AccountsManager().completeOnboarding(Session.getUserID());
@@ -77,6 +98,10 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    /**
+     * Reloads the user's wallets and rebuilds the list on screen: one row per wallet
+     * (name on the left, balance on the right), or a "No wallets added." label if there are none.
+     */
     private void refreshList(){
         wallets.loadWallets(Session.getUserID());
         walletRows.getChildren().clear();
@@ -106,6 +131,10 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    /**
+     * Called every time the First wallet page is shown.
+     * Greets the user by display name and shows their current wallets.
+     */
     @Override
     public void onShow() {
         welcomeLabel.setText("Welcome, " + getAccount().getDisplayName());

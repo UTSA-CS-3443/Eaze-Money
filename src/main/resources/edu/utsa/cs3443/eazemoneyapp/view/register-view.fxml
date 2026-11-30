@@ -46,6 +46,7 @@
                      <children>
                         <CheckBox fx:id="agreeBox" mnemonicParsing="false" text="I agree to the " />
                         <Hyperlink text="Terms of Services" />
+                        <Label styleClass="auth-hint" stylesheets="@../css/style.css" text=" and " />
                         <Hyperlink text=" Privacy Policy" />
                      </children>
                   </HBox>
