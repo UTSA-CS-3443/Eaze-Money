@@ -39,6 +39,10 @@ public class ForgotPasswordController extends BaseController {
         errorLabel.setManaged(false);
     }
 
+    /** Goes back to the Login page ("Back" link). */
+    @FXML private void onBack() { Navigator.showPage(Page.LOGIN);}
+
+
     /**
      * Saves the new password ("Save new password" button).
      * On success, shows a confirmation popup and opens the Sign in page.
