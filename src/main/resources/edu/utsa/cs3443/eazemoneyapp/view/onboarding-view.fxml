@@ -46,7 +46,7 @@
                </image>
             </ImageView>
             <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Label text="Welcome" />
+            <Label fx:id="welcomeLabel" text="Welcome" />
          </children>
       </HBox>
    </top>

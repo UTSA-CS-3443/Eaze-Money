@@ -30,9 +30,14 @@ public class OnboardingController extends BaseController {
     @FXML private TextField walletNameField;
     @FXML private TextField balanceField;
 
-    /** Wallets of the signed-in user, saved to {@code data/<userId>/wallets.csv}. */
-    private final WalletList wallets = new WalletList();
-
+    /**
+     * The signed-in user's wallets (the same list in the Wallet page uses)
+     */
+    private WalletList wallets(){
+        return getAccount().getWalletList();
+    }
+    
+    
     /**
      * Shows an error message under the form.
      *
@@ -73,7 +78,7 @@ public class OnboardingController extends BaseController {
         }
 
         try {
-            wallets.addWallet(new Wallet(wallets.nextWalletId(), walletName, balance));
+            wallets().addWallet(new Wallet(wallets().nextWalletId(), walletName, balance));
         } catch (IOException e) {
             showFormError("Could not save wallet: " + e.getMessage());
             return;
@@ -103,18 +108,18 @@ public class OnboardingController extends BaseController {
      * (name on the left, balance on the right), or a "No wallets added." label if there are none.
      */
     private void refreshList(){
-        wallets.loadWallets(Session.getUserID());
+        wallets().loadWallets(Session.getUserID());
         walletRows.getChildren().clear();
-        walletCountLabel.setText("Wallets added (" + wallets.getWallets().size() + ")");
+        walletCountLabel.setText("Wallets added (" + wallets().getWallets().size() + ")");
 
-        if (wallets.getWallets().isEmpty()) {
+        if (wallets().getWallets().isEmpty()) {
             Label emptyLabel = new Label("No wallets added.");
             emptyLabel.getStyleClass().add("wallet-empty");
             emptyLabel.setMaxWidth(Double.MAX_VALUE);
             walletRows.getChildren().add(emptyLabel);
         }
 
-        for (Wallet w : wallets.getWallets()) {
+        for (Wallet w : wallets().getWallets()) {
             Label name = new Label (w.getWalletName());
             name.getStyleClass().add("wallet-name");
 
@@ -133,7 +138,7 @@ public class OnboardingController extends BaseController {
 
     /**
      * Called every time the First wallet page is shown.
-     * Greets the user by display name and shows their current wallets.
+     * Greets the user by display name and shows their current wallets().
      */
     @Override
     public void onShow() {
