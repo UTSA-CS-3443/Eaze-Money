@@ -23,6 +23,11 @@ public final class Dialogs {
         build(AlertType.INFORMATION, "Information", message).showAndWait();
     }
 
+    /** Shows an information pop-up with a custom window title, e.g. "Terms of Service". */
+    public static void showInfo(String title, String message) {
+        build(AlertType.INFORMATION, title, message).showAndWait();
+    }
+
     /** Shows a warning pop-up, e.g. for a budget that has been exceeded. */
     public static void showWarning(String message) {
         build(AlertType.WARNING, "Warning", message).showAndWait();
