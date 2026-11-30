@@ -18,8 +18,8 @@ public final class InputValidator {
         if(username == null || username.isBlank())
             throw new IllegalArgumentException("Username is required.");
 
-        if(username.length() <3 || username.length() > 30)
-            throw new IllegalArgumentException("Username must be between 3 and 30 characters.");
+        if(username.length() <3 || username.length() > 20)
+            throw new IllegalArgumentException("Username must be between 3 and 20 characters.");
 
         if(!username.matches("[A-Za-z0-9]+"))
             throw new IllegalArgumentException("Username must be in letters or numbers.");

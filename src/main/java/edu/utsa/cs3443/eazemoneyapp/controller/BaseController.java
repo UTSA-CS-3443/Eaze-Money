@@ -3,7 +3,6 @@ package edu.utsa.cs3443.eazemoneyapp.controller;
 import edu.utsa.cs3443.eazemoneyapp.Session;
 import edu.utsa.cs3443.eazemoneyapp.model.login.Account;
 import edu.utsa.cs3443.eazemoneyapp.util.Dialogs;
-import javafx.scene.control.Label;
 
 
 public abstract class BaseController {

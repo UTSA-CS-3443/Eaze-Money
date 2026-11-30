@@ -31,7 +31,7 @@ public class OnboardingController extends BaseController {
     @FXML private TextField balanceField;
 
     /**
-     * The signed-in user's wallets (the same list in the Wallet page uses)
+     * The signed-in user's wallets (the same list the Wallet page uses)
      */
     private WalletList wallets(){
         return getAccount().getWalletList();
@@ -138,7 +138,7 @@ public class OnboardingController extends BaseController {
 
     /**
      * Called every time the First wallet page is shown.
-     * Greets the user by display name and shows their current wallets().
+     * Greets the user by display name and shows their current wallets.
      */
     @Override
     public void onShow() {
