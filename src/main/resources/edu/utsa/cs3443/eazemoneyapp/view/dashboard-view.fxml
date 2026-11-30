@@ -1,41 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.geometry.Insets?>
 
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.DashboardController"
-      spacing="16" styleClass="dashboard-page">
+      spacing="18" styleClass="dashboard-page">
     <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
-    <VBox spacing="18" styleClass="dashboard-top">
-        <Label fx:id="welcomeLabel" styleClass="page-title"/>
-        <HBox spacing="16">
-            <VBox spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="dashboard-summary-card">
-                <Label text="Current Balance" styleClass="dashboard-summary-title"/>
-                <Label fx:id="currentBalanceLabel" styleClass="dashboard-summary-value"/>
-            </VBox>
-            <VBox spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="dashboard-summary-card">
-                <Label text="Total Income" styleClass="dashboard-summary-title"/>
-                <Label fx:id="totalIncomeLabel" styleClass="dashboard-summary-value"/>
-            </VBox>
-            <VBox spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="dashboard-summary-card">
-                <Label text="Total Expense" styleClass="dashboard-summary-title"/>
-                <Label fx:id="totalExpenseLabel" styleClass="dashboard-summary-value"/>
-            </VBox>
-        </HBox>
-    </VBox>
-    <VBox minHeight="300" VBox.vgrow="ALWAYS" styleClass="dashboard-middle">
-        <BarChart fx:id="incomeExpenseChart" VBox.vgrow="ALWAYS" minHeight="300"
-                  animated="false" legendSide="BOTTOM">
+
+    <HBox styleClass="dashboard-header">
+        <VBox spacing="4">
+            <Label text="Dashboard" styleClass="page-title"/>
+            <Label text="Your financial overview at a glance" styleClass="dashboard-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" styleClass="dashboard-summary-row">
+        <VBox spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+              styleClass="dashboard-summary-card">
+            <Label text="Total Income" styleClass="dashboard-summary-title"/>
+            <Label fx:id="totalIncomeLabel"
+                   styleClass="dashboard-income-summary-value"/>
+        </VBox>
+        <VBox spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+              styleClass="dashboard-summary-card">
+            <Label text="Total Expense" styleClass="dashboard-summary-title"/>
+            <Label fx:id="totalExpenseLabel"
+                   styleClass="dashboard-expense-summary-value"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="8" minHeight="280" VBox.vgrow="ALWAYS"
+          styleClass="dashboard-cashflow-panel">
+        <Label text="Cash flow" styleClass="dashboard-section-title"/>
+        <Label text="Last 12 months income and expense activity"
+               styleClass="dashboard-section-subtitle"/>
+        <BarChart fx:id="incomeExpenseChart" minHeight="220" VBox.vgrow="ALWAYS"
+                  animated="false" legendSide="BOTTOM" styleClass="dashboard-chart">
             <xAxis><CategoryAxis fx:id="monthAxis" label="Month"/></xAxis>
             <yAxis><NumberAxis fx:id="amountAxis" label="Amount"/></yAxis>
         </BarChart>
     </VBox>
-    <Region minHeight="10" VBox.vgrow="ALWAYS" styleClass="dashboard-bottom"/>
+
+    <VBox spacing="8" minHeight="280" VBox.vgrow="ALWAYS"
+          styleClass="dashboard-balance-panel">
+        <Label text="Balance trend" styleClass="dashboard-section-title"/>
+        <Label text="Your net balance during the last 12 months"
+               styleClass="dashboard-section-subtitle"/>
+        <LineChart fx:id="balanceTrendChart" minHeight="220" VBox.vgrow="ALWAYS"
+                   animated="false" legendVisible="false" styleClass="dashboard-chart">
+            <xAxis><CategoryAxis fx:id="balanceMonthAxis" label="Month"/></xAxis>
+            <yAxis><NumberAxis fx:id="balanceAxis" label="Balance"/></yAxis>
+        </LineChart>
+    </VBox>
 </VBox>
