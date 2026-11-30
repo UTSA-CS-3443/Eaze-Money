@@ -42,7 +42,13 @@
                   <Label styleClass="auth-hint" stylesheets="@../css/style.css" text="At least 8 characters, letterm and numbers, no spaces" />
                   <Label styleClass="auth-label" text="Confirm password" />
                   <PasswordField fx:id="confirmPasswordField" layoutX="34.0" layoutY="216.0" onAction="#onRegister" />
-                  <CheckBox fx:id="agreeBox" mnemonicParsing="false" text="I agree to the Terms of Service and Privacy Policy" />
+                  <HBox>
+                     <children>
+                        <CheckBox fx:id="agreeBox" mnemonicParsing="false" text="I agree to the " />
+                        <Hyperlink text="Terms of Services" />
+                        <Hyperlink text=" Privacy Policy" />
+                     </children>
+                  </HBox>
                         <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onRegister" styleClass="button-primary" stylesheets="@../css/style.css" text="Create Account" />
                         <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="4.0">
                             <children>
