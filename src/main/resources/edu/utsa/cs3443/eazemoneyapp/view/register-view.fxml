@@ -31,7 +31,7 @@
                         <TextField fx:id="usernameField" promptText="e.g jdoe" />
                         <Label styleClass="auth-label" stylesheets="@../css/style.css" text="Password" />
                         <PasswordField fx:id="passwordField" onAction="#onSignIn" />
-                  <Label styleClass="auth-hint" stylesheets="@../css/style.css" text="At least 8 characters, letterm and numbers, no spaces" />
+                  <Label styleClass="auth-hint" stylesheets="@../css/style.css" text="At least 8 characters, letters and numbers, no spaces" />
                   <Label styleClass="auth-label" text="Confirm password" />
                   <PasswordField fx:id="confirmPasswordField" layoutX="34.0" layoutY="216.0" onAction="#onRegister" />
                   <HBox>
