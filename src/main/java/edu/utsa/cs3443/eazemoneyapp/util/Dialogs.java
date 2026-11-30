@@ -1,6 +1,5 @@
 package edu.utsa.cs3443.eazemoneyapp.util;
 
-import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
@@ -51,13 +50,11 @@ public final class Dialogs {
     }
 
     /** Shows the Terms of Service in a popup. */
-    @FXML
     public static void showTerms() {
         Dialogs.showInfo("Terms of Service", "Eaze Money is a class project for CS3443. Use it to track your own spending, it gives no financial advice.");
     }
 
     /** Shows the Privacy Policy in a popup. */
-    @FXML
     public static void showPrivacy() {
         Dialogs.showInfo("Privacy Policy", "All your data is saved as files on this computer. Nothing is sent to the internet.");
     }
