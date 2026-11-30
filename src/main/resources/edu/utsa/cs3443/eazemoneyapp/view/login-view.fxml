@@ -13,7 +13,7 @@
 
 <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1100.0" styleClass="auth-page" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.LoginController">
    <children>
-      <VBox minWidth="300.0" prefHeight="300.0" prefWidth="380.0" spacing="16.0" styleClass="auth-brand" stylesheets="@../css/style.css">
+      <VBox minWidth="300.0" prefHeight="300.0" prefWidth="380.0" spacing="16.0" styleClass="auth-brand">
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -27,7 +27,7 @@
       </VBox>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
          <children>
-            <VBox maxWidth="400.0" spacing="14.0" styleClass="auth-form" stylesheets="@../css/style.css">
+            <VBox maxWidth="400.0" spacing="14.0" styleClass="auth-form" >
                <children>
                   <Hyperlink onAction="#onBack" text="← Back" />
                   <Label styleClass="auth-title" text="Sign in" />
@@ -42,7 +42,7 @@
                         <Hyperlink onAction="#onForgotPassword" text="Forgot Password?" />
                      </children>
                   </HBox>
-                  <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSignIn" styleClass="button-primary" stylesheets="@../css/style.css" text="Sign in" />
+                  <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSignIn" styleClass="button-primary" text="Sign in" />
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="4.0">
                      <children>
                         <Label text="New here?" />
