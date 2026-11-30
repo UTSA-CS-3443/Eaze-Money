@@ -12,8 +12,11 @@ import edu.utsa.cs3443.eazemoneyapp.util.Dialogs;
 public class StartingController extends BaseController {
 
 
-    @FXML private void onLogin() { Navigator.showPage(Page.LOGIN); }
-    @FXML private void onRegister() { Navigator.showPage(Page.REGISTER); }
+    @FXML
+    private void onLogin() { Navigator.showPage(Page.LOGIN); }
+
+    @FXML
+    private void onRegister() { Navigator.showPage(Page.REGISTER); }
 
     @FXML
     private void onTerms() {
