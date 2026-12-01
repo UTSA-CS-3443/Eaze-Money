@@ -13,26 +13,42 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Holds one user's budgets and reads/writes them from data/&lt;userId&gt;/budgets.csv.
- *
+ * Holds one user's budgets and reads/writes them from {@code data/<userId>/budgets.csv}.
+ * It also works out how much has been spent against each budget by reading the user's
+ * {@code transactions.csv}.
+ * <p>
  * Rule: each budget covers exactly one category, and a user can have at most one
  * budget per category.
  */
 public class BudgetList {
 
+    /** First line of budgets.csv, giving the column order. */
     private static final String HEADER = "budgetId,budgetName,budgetAmount,category,budgetPeriod";
 
+    /** The user's budgets, in the order they are stored. */
     private final ArrayList<Budget> budgets = new ArrayList<>();
+    /** File the budgets are read from and saved to. */
     private final Path budgetsFile;
+    /** File the transactions are read from to calculate spending. */
     private final Path transactionsFile;
 
-    /** Uses data/&lt;userId&gt;/budgets.csv and data/&lt;userId&gt;/transactions.csv. */
+    /**
+     * Creates a list for one user, using {@code data/<userId>/budgets.csv} and
+     * {@code data/<userId>/transactions.csv}. Call {@link #load()} to read the budgets.
+     *
+     * @param userId the logged-in user's id, e.g. "u1001"
+     */
     public BudgetList(String userId) {
         this(Paths.get("data", userId, "budgets.csv"),
              Paths.get("data", userId, "transactions.csv"));
     }
 
-    /** Explicit file locations (useful for tests). */
+    /**
+     * Creates a list that uses explicit file locations (useful for tests).
+     *
+     * @param budgetsFile      the budgets CSV file to read and write
+     * @param transactionsFile the transactions CSV file used to calculate spending
+     */
     public BudgetList(Path budgetsFile, Path transactionsFile) {
         this.budgetsFile = budgetsFile;
         this.transactionsFile = transactionsFile;
@@ -40,7 +56,12 @@ public class BudgetList {
 
     // ------------------------------------------------------------------ load / save
 
-    /** Replaces the in-memory list with the contents of budgets.csv (empty if the file doesn't exist). */
+    /**
+     * Replaces the in-memory list with the contents of budgets.csv.
+     * If the file does not exist the list becomes empty.
+     *
+     * @throws IOException if the file cannot be read or a row is invalid
+     */
     public void load() throws IOException {
         ArrayList<Budget> loaded = new ArrayList<>();
 
@@ -71,7 +92,11 @@ public class BudgetList {
         budgets.addAll(loaded);
     }
 
-    /** Writes every budget back to budgets.csv, creating the user's folder if needed. */
+    /**
+     * Writes every budget back to budgets.csv, creating the user's folder if needed.
+     *
+     * @throws IOException if the file cannot be written
+     */
     public void save() throws IOException {
         List<String> lines = new ArrayList<>();
         lines.add(HEADER);
@@ -93,15 +118,23 @@ public class BudgetList {
 
     // ------------------------------------------------------------------ CRUD
 
-    /** True if this user already has a budget for the category (case-insensitive). */
+    /**
+     * Checks whether this user already has a budget for a category.
+     *
+     * @param category the category to check (any letter case)
+     * @return true if a budget for that category exists
+     */
     public boolean categoryAlreadyBudgeted(String category) {
         return findByCategory(category) != null;
     }
 
     /**
-     * Adds a budget. Rejected (returns false) if a budget for the same category or with the
-     * same id already exists. If the budget has no id, the next free one (b1001, b1002, ...)
-     * is assigned. Call save() afterwards to persist.
+     * Adds a budget to the list without saving. Rejected if a budget for the same category
+     * or with the same id already exists. If the budget has no id, the next free one
+     * (b1001, b1002, ...) is assigned. Call {@link #save()} afterwards to persist.
+     *
+     * @param b the budget to add
+     * @return true if it was added, false if it was rejected
      */
     public boolean create(Budget b) {
         if (categoryAlreadyBudgeted(b.getCategory())) {
@@ -123,6 +156,10 @@ public class BudgetList {
      * budgets.csv. If saving fails the budget is removed again, so the list and the file
      * stay the same.
      *
+     * @param name       budget name as typed
+     * @param category   category as typed
+     * @param amountText amount as typed, e.g. "250" or "$1,200.50"
+     * @param period     "WEEKLY", "MONTHLY" or "YEARLY"
      * @return the budget that was added
      * @throws IllegalArgumentException if any input is invalid or the category already
      *         has a budget (the message can be shown to the user)
@@ -157,6 +194,11 @@ public class BudgetList {
      * Validates what the user typed and replaces the budget with this id, then saves
      * budgets.csv. The id stays the same. If saving fails the old budget is put back.
      *
+     * @param budgetId   id of the budget to change
+     * @param name       new name as typed
+     * @param category   new category as typed
+     * @param amountText new amount as typed
+     * @param period     new period: "WEEKLY", "MONTHLY" or "YEARLY"
      * @return the updated budget
      * @throws IllegalArgumentException if any input is invalid, the budget doesn't exist,
      *         or the new category already belongs to another budget
@@ -197,6 +239,7 @@ public class BudgetList {
      * Removes the budget with this id and saves budgets.csv. If saving fails the budget
      * is put back in its original position.
      *
+     * @param budgetId id of the budget to remove
      * @throws IllegalArgumentException if the budget doesn't exist
      * @throws IOException if budgets.csv could not be written
      */
@@ -217,12 +260,21 @@ public class BudgetList {
         }
     }
 
-    /** @return a copy of all budgets. */
+    /**
+     * Returns all budgets in the order they are stored.
+     *
+     * @return a copy of the list, so changing it does not change this BudgetList
+     */
     public ArrayList<Budget> getBudgets() {
         return new ArrayList<>(budgets);
     }
 
-    /** @return the budget with this id, or null. */
+    /**
+     * Finds a budget by its id (case-insensitive).
+     *
+     * @param budgetId the id to look for, e.g. "b1001"
+     * @return the budget, or null if there is none
+     */
     public Budget findById(String budgetId) {
         if (budgetId == null) {
             return null;
@@ -235,7 +287,12 @@ public class BudgetList {
         return null;
     }
 
-    /** @return the (only) budget for this category, or null. */
+    /**
+     * Finds the (only) budget for a category.
+     *
+     * @param category the category to look for (any letter case)
+     * @return the budget, or null if there is none
+     */
     public Budget findByCategory(String category) {
         String wanted = Budget.normalize(category);
         if (wanted == null) {
@@ -250,8 +307,12 @@ public class BudgetList {
     }
 
     /**
-     * Replaces the budget with this id. The id cannot change, and the new category must not
-     * belong to a different budget. Call save() afterwards to persist.
+     * Replaces the budget with this id without saving. The id cannot change, and the new
+     * category must not belong to a different budget. Call {@link #save()} afterwards.
+     *
+     * @param budgetId id of the budget to replace
+     * @param updated  the new version of the budget (same id)
+     * @return true if it was replaced, false if it was rejected
      */
     public boolean update(String budgetId, Budget updated) {
         Budget existing = findById(budgetId);
@@ -268,7 +329,12 @@ public class BudgetList {
         return true;
     }
 
-    /** Removes the budget with this id. Call save() afterwards to persist. */
+    /**
+     * Removes the budget with this id without saving. Call {@link #save()} afterwards.
+     *
+     * @param budgetId id of the budget to remove
+     * @return true if a budget was removed
+     */
     public boolean delete(String budgetId) {
         Budget existing = findById(budgetId);
         return existing != null && budgets.remove(existing);
@@ -276,17 +342,28 @@ public class BudgetList {
 
     // ------------------------------------------------------------------ spending
 
-    /** Spent in the budget's category during the current period (this week, month or year). */
+    /**
+     * Returns how much was spent in the budget's category during the current period
+     * (this week, month or year).
+     *
+     * @param b the budget
+     * @return the amount spent, 0 or more
+     * @throws IOException if transactions.csv cannot be read
+     */
     public BigDecimal getSpent(Budget b) throws IOException {
         return getSpent(b, LocalDate.now());
     }
 
     /**
-     * Total spent in the budget's category during the period that contains {@code date}
-     * (e.g. for a MONTHLY budget and 2026-11-15: from 2026-11-01 to 2026-11-30).
+     * Returns the total spent in the budget's category during the period that contains
+     * {@code date} (e.g. for a MONTHLY budget and 2026-11-15: from 2026-11-01 to 2026-11-30).
      * Reads transactions.csv directly and adds up the expenses (negative amounts) whose
-     * category matches. Income/refunds (positive amounts) are not counted.
-     * Returns 0 if the user has no transactions file.
+     * category matches. Income and refunds (positive amounts) are not counted.
+     *
+     * @param b    the budget
+     * @param date any day inside the period to check
+     * @return the amount spent, 0 if the user has no transactions file
+     * @throws IOException if transactions.csv cannot be read or has an invalid row
      */
     public BigDecimal getSpent(Budget b, LocalDate date) throws IOException {
         BigDecimal spent = BigDecimal.ZERO;
@@ -347,19 +424,47 @@ public class BudgetList {
         return spent;
     }
 
-    /** Budget amount minus what has been spent (negative when the budget is exceeded). */
+    /**
+     * Returns the budget amount minus what has been spent this period.
+     *
+     * @param b the budget
+     * @return the amount left (negative when the budget is exceeded)
+     * @throws IOException if transactions.csv cannot be read
+     */
     public BigDecimal getRemaining(Budget b) throws IOException {
         return b.getBudgetAmount().subtract(getSpent(b));
     }
 
-    /** True if spending in the budget's category is greater than the budget amount. */
+    /**
+     * Returns whether the budget is on track, near its limit (80% or more spent) or over
+     * budget in the current period.
+     *
+     * @param b the budget
+     * @return the budget's status
+     * @throws IOException if transactions.csv cannot be read
+     */
+    public BudgetStatus getStatus(Budget b) throws IOException {
+        return BudgetStatus.of(getSpent(b), b.getBudgetAmount());
+    }
+
+    /**
+     * Checks whether more than the budget amount has been spent this period.
+     *
+     * @param b the budget
+     * @return true if the budget is exceeded
+     * @throws IOException if transactions.csv cannot be read
+     */
     public boolean isExceeded(Budget b) throws IOException {
         return getSpent(b).compareTo(b.getBudgetAmount()) > 0;
     }
 
     // ------------------------------------------------------------------ helpers
 
-    /** Next id after the highest numeric "bNNNN" id in this user's list. */
+    /**
+     * Returns the next id after the highest numeric "bNNNN" id in this user's list.
+     *
+     * @return e.g. "b1011" if the highest id is "b1010", or "b1001" for an empty list
+     */
     private String nextBudgetId() {
         int max = 1000;
         for (Budget b : budgets) {
@@ -375,6 +480,13 @@ public class BudgetList {
         return "b" + (max + 1);
     }
 
+    /**
+     * Finds a column in the CSV header by name (case-insensitive).
+     *
+     * @param columns the header columns
+     * @param name    the column to find, e.g. "amount"
+     * @return its index, or -1 if it is missing
+     */
     private static int indexOf(String[] columns, String name) {
         for (int i = 0; i < columns.length; i++) {
             if (columns[i].trim().equalsIgnoreCase(name)) {
@@ -384,7 +496,12 @@ public class BudgetList {
         return -1;
     }
 
-    // Wrap text fields containing commas, quotes or newlines in quotes.
+    /**
+     * Wraps a text field in quotes if it contains commas, quotes or line breaks.
+     *
+     * @param value the text to write
+     * @return the text, safe to write as one CSV field
+     */
     private static String escapeCsv(String value) {
         if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
             return "\"" + value.replace("\"", "\"\"") + "\"";
@@ -392,7 +509,12 @@ public class BudgetList {
         return value;
     }
 
-    // Split a CSV row, honouring quoted fields and "" escapes.
+    /**
+     * Splits one CSV row into fields, honouring quoted fields and "" escapes.
+     *
+     * @param line one row of the CSV file
+     * @return the fields in order
+     */
     private static String[] parseCsvLine(String line) {
         List<String> values = new ArrayList<>();
         StringBuilder current = new StringBuilder();
