@@ -3,6 +3,7 @@ package edu.utsa.cs3443.eazemoneyapp.controller;
 import edu.utsa.cs3443.eazemoneyapp.Session;
 import edu.utsa.cs3443.eazemoneyapp.model.login.Account;
 import edu.utsa.cs3443.eazemoneyapp.model.login.AccountsManager;
+import edu.utsa.cs3443.eazemoneyapp.util.Dialogs;
 import edu.utsa.cs3443.eazemoneyapp.util.Navigator;
 import edu.utsa.cs3443.eazemoneyapp.util.Page;
 import javafx.fxml.FXML;
@@ -13,6 +14,10 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
+/**
+ * Controller for the Create account page ({@code register-view.fxml}).
+ * Creates a new account, signs the user in and opens the First wallet page.
+ */
 public class RegisterController extends BaseController {
     @FXML private TextField displayNameField;
     @FXML private TextField usernameField;
@@ -21,21 +26,34 @@ public class RegisterController extends BaseController {
     @FXML private CheckBox agreeBox;
     @FXML private Label errorLabel;
 
+    /**
+     * Shows an error message under the form.
+     *
+     * @param message the text to show
+     */
     @FXML private void showFormError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
         errorLabel.setManaged(true);
     }
 
+    /** Hides the error message so it takes no space. */
     @FXML private void hideFormError() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /** Opens the Sign in page ("Sign in" link). */
     @FXML private void onSignIn() {
         Navigator.showPage(Page.LOGIN);
     }
 
+    /**
+     * Creates the account ("Create Account" button).
+     * The user must tick the agree box first. On success, the new account is saved in
+     * {@link Session} and the First wallet page opens. If an input is invalid, the reason
+     * is shown and both password fields are cleared.
+     */
     @FXML private void onRegister() {
         hideFormError();
 
@@ -55,9 +73,25 @@ public class RegisterController extends BaseController {
             passwordField.clear();
             confirmPasswordField.clear();
         } catch (IOException e) {
-            showError("Could not save your account. Please try again");
+            showError("Could not save your account. Please try again.");
         }
     }
+
+    /** Shows the Terms of Service in a popup. */
+    @FXML
+    private void onTerms() {
+        Dialogs.showTerms();
+    }
+
+    /** Shows the Privacy Policy in a popup. */
+    @FXML
+    private void onPrivacy() {
+        Dialogs.showPrivacy();
+    }
+
+    /**
+     * Called every time the Create account page is shown. Clears the form.
+     */
     @Override
     public void onShow() {
         displayNameField.clear();

@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="landing" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.StartingController">
+<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="landing" stylesheets="@../css/style.css"  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.StartingController">
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="landing-topbar" BorderPane.alignment="CENTER_LEFT">
          <children>
@@ -38,7 +38,7 @@
                   <Label styleClass="landing-note" text="No bank login needed. Everything is saved as local files you control." wrapText="true" />
                </children>
             </VBox>
-            <ImageView fx:id="previewImage" fitWidth="420.0" opacity="0.6" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitWidth="420.0" opacity="0.6" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/dashboard-preview.png" />
                </image>

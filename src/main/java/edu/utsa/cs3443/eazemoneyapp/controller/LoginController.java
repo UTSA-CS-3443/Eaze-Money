@@ -12,25 +12,40 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
+/**
+ * Controller for the Sign in page ({@code login-view.fxml}).
+ * Checks the username and password, then opens First wallet (new users) or the Dashboard.
+ */
 public class LoginController extends BaseController {
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
     @FXML private Label errorLabel;
 
 
+    /**
+     * Shows an error message under the form.
+     * @param message the text to show
+     */
     @FXML private void showFormError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
         errorLabel.setManaged(true);
     }
 
+    /** Hides the error message so it takes no space. */
     @FXML private void hideFormError() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /** Goes back to the Landing page ("Back" link). */
     @FXML private void onBack() { Navigator.showPage(Page.STARTING);}
 
+    /**
+     * Signs the user in ("Sign in" button).
+     * On success, saves the account in {@link Session} and opens the Dashboard, or First wallet
+     * if onboarding is not finished. On failure, shows an error and clears the password.
+     */
     @FXML private void onSignIn() {
         hideFormError();
 
@@ -42,7 +57,7 @@ public class LoginController extends BaseController {
             Account account = manager.authenticate(username, password);
 
             if (account == null) {
-                showFormError("Incorrect username or password");
+                showFormError("Incorrect username or password.");
                 passwordField.clear();
                 return;
             }
@@ -59,10 +74,16 @@ public class LoginController extends BaseController {
         }
     }
 
+    /** Opens the Forgot password page ("Forgot password?" link). */
     @FXML private void onForgotPassword() { Navigator.showPage(Page.FORGOT_PASSWORD);}
 
+    /** Opens the Create account page ("Create account" link). */
     @FXML private void onCreateAccount() { Navigator.showPage(Page.REGISTER);}
 
+    /**
+     * Called every time the Sign in page is shown.
+     * Signs out the current user and clears the form.
+     */
     @Override
     public void onShow() {
         Session.logout();
