@@ -11,11 +11,20 @@ import java.time.YearMonth;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Provides account-level balance and transaction summary data for the dashboard.
+ */
 public class Dashboard {
     private final String userId;
     private final TransactionList transactionList;
     private final WalletList walletList;
 
+    /**
+     * Creates a dashboard model for the specified user.
+     *
+     * @param userId the ID of the user whose dashboard data will be loaded
+     * @throws IllegalArgumentException if {@code userId} is {@code null} or blank
+     */
     public Dashboard(String userId) {
         if (userId == null || userId.trim().isEmpty()) {
             throw new IllegalArgumentException("userId must not be blank.");
@@ -25,11 +34,22 @@ public class Dashboard {
         this.walletList = new WalletList();
     }
 
+    /**
+     * Gets the user ID associated with this dashboard.
+     *
+     * @return the user ID
+     */
     public String getUserId() {
         return userId;
     }
 
-    // -----------------------Calculations
+    /**
+     * Calculates the user's current balance by adding wallet starting balances
+     * and all loaded transaction amounts.
+     *
+     * @return the user's current balance
+     * @throws IOException if wallet or transaction data cannot be loaded
+     */
     public BigDecimal getCurrentBalance() throws IOException {
         BigDecimal balance = BigDecimal.ZERO;
         walletList.loadWallets(userId);
@@ -43,6 +63,12 @@ public class Dashboard {
         return balance;
     }
 
+    /**
+     * Calculates the user's total income.
+     *
+     * @return the sum of all transactions with a positive amount
+     * @throws IOException if transaction data cannot be loaded
+     */
     public BigDecimal getTotalIncome() throws IOException {
         BigDecimal income = BigDecimal.ZERO;
         transactionList.loadTransactions();
@@ -54,6 +80,12 @@ public class Dashboard {
         return income;
     }
 
+    /**
+     * Calculates the user's total expenses as a positive amount.
+     *
+     * @return the absolute sum of all transactions with a negative amount
+     * @throws IOException if transaction data cannot be loaded
+     */
     public BigDecimal getTotalExpense() throws IOException {
         BigDecimal expense = BigDecimal.ZERO;
         transactionList.loadTransactions();
@@ -65,6 +97,16 @@ public class Dashboard {
         return expense;
     }
 
+    /**
+     * Calculates income and expense totals for each month in an inclusive range.
+     * Monthly expense values retain the negative transaction amount convention.
+     *
+     * @param firstMonth the first month to include
+     * @param lastMonth the last month to include
+     * @return an ordered map of months to their income and expense totals
+     * @throws IOException if transaction data cannot be loaded
+     * @throws IllegalArgumentException if a month is {@code null} or the range is invalid
+     */
     public Map<YearMonth, MonthlyIncomeExpense> getMonthlyIncomeExpense(
             YearMonth firstMonth, YearMonth lastMonth) throws IOException {
         if (firstMonth == null || lastMonth == null || firstMonth.isAfter(lastMonth)) {
@@ -92,28 +134,12 @@ public class Dashboard {
         return monthlyTotals;
     }
 
-    public BigDecimal getBalanceByWallet(Wallet wallet) throws IOException {
-        BigDecimal balance = BigDecimal.valueOf(wallet.getStartingBalance());
-        transactionList.loadTransactions();
-        for (Transaction transaction : transactionList.getTransactions()) {
-            if (wallet.getWalletId().equals(transaction.getWalletId())) {
-                balance = balance.add(transaction.getAmount());
-            }
-        }
-        return balance;
-    }
-
-    public BigDecimal getTotalByCategory(String category) throws IOException {
-        BigDecimal total = BigDecimal.ZERO;
-        transactionList.loadTransactions();
-        for (Transaction transaction : transactionList.getTransactions()) {
-            if (transaction.getCategory().equalsIgnoreCase(category)) {
-                total = total.add(transaction.getAmount());
-            }
-        }
-        return total;
-    }
-
+    /**
+     * Holds income and expense totals for one month.
+     *
+     * @param income the month's positive transaction total
+     * @param expense the month's negative transaction total
+     */
     public record MonthlyIncomeExpense(BigDecimal income, BigDecimal expense) {
     }
 

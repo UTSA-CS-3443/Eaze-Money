@@ -36,51 +36,110 @@ public class Transaction {
         this.amount=amount;
     }
 
-
+    /**
+     * Gets the monetary amount of this transaction.
+     *
+     * @return the transaction amount
+     */
     public BigDecimal getAmount() {
         return amount;
     }
 
+    /**
+     * Sets the monetary amount of this transaction.
+     *
+     * @param amount the new transaction amount
+     */
     public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 
+    /**
+     * Gets the unique transaction ID.
+     *
+     * @return the transaction ID
+     */
     public String getTransactionId() {
         return transactionId;
     }
 
+    /**
+     * Sets the unique transaction ID.
+     *
+     * @param transactionId the new transaction ID
+     */
     public void setTransactionId(String transactionId) {
         this.transactionId = transactionId;
     }
 
+    /**
+     * Gets the date of this transaction.
+     *
+     * @return the transaction date
+     */
     public LocalDate getDate() {
         return date;
     }
 
+    /**
+     * Sets the date of this transaction.
+     *
+     * @param date the new transaction date
+     */
     public void setDate(LocalDate date) {
         this.date = date;
     }
 
+    /**
+     * Gets the description associated with this transaction.
+     *
+     * @return the transaction note
+     */
     public String getNote() {
         return note;
     }
 
+    /**
+     * Sets the description associated with this transaction.
+     *
+     * @param note the new transaction note
+     */
     public void setNote(String note) {
         this.note = note;
     }
 
+    /**
+     * Gets the category assigned to this transaction.
+     *
+     * @return the transaction category
+     */
     public String getCategory() {
         return category;
     }
 
+    /**
+     * Sets the category assigned to this transaction.
+     *
+     * @param category the new transaction category
+     */
     public void setCategory(String category) {
         this.category = category;
     }
 
+    /**
+     * Gets the ID of the wallet associated with this transaction.
+     *
+     * @return the wallet ID
+     */
     public String getWalletId() {
         return walletId;
     }
 
+    /**
+     * Sets the ID of the wallet associated with this transaction.
+     *
+     * @param walletId the new wallet ID
+     */
     public void setWalletId(String walletId) {
         this.walletId = walletId;
     }

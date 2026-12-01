@@ -20,12 +20,22 @@ public class TransactionList {
     private ArrayList<Transaction> transactions;
     private Path filePath;
 
+    /**
+     * Creates a transaction list that reads from the specified user's data directory.
+     *
+     * @param userId the ID of the user whose transactions should be loaded
+     */
     public TransactionList(String userId) {
         transactions = new ArrayList<>();
 
         filePath = Paths.get("data", userId, "transactions.csv");
     }
 
+    /**
+     * Creates a transaction list that reads from and writes to the specified file path.
+     *
+     * @param filePath the path of the transactions CSV file
+     */
     public TransactionList(Path filePath) {
         transactions = new ArrayList<>();
         this.filePath = filePath;
@@ -34,10 +44,11 @@ public class TransactionList {
 
     // -----------CRUD Operations-----------
 
-    /** CREATE: Add a new transaction
+    /** Add a new transaction
      *
-     * @param transaction
-     * @return true if the transaction was added successfully,
+     * @param transaction the transaction to add
+     * @return {@code true} if the transaction was added successfully;
+     *         {@code false} if its ID is already in use
      */
     public boolean addTransaction(Transaction transaction) {
         // Check whether the transaction ID already exists
@@ -76,15 +87,19 @@ public class TransactionList {
         return nextId;
     }
 
-    // READ: Retrieve all transactions or one
+    /**
+     * Gets all currently loaded transactions.
+     *
+     * @return a copy of the transaction list
+     */
     public ArrayList<Transaction> getTransactions() {
         return new ArrayList<>(transactions);
     }
 
     /** Searches for a transaction using its unique ID.
      *
-     * @param id
-     * @return the matching transaction, or null if not found
+     * @param id the transaction ID to find
+     * @return the matching transaction, or {@code null} if not found
      */
     public Transaction findTransactionById(String id) {
         for (Transaction transaction : transactions) {
@@ -96,7 +111,13 @@ public class TransactionList {
         return null;
     }
 
-    // UPDATE: Replace an existing transaction
+    /**
+     * Replaces an existing transaction with an updated transaction.
+     *
+     * @param transactionId the ID of the transaction to update
+     * @param updatedTransaction the replacement transaction
+     * @return {@code true} if the transaction was updated; {@code false} otherwise
+     */
     public boolean updateTransaction(String transactionId, Transaction updatedTransaction) {
         Transaction current = findTransactionById(transactionId);
         if (current == null || !updatedTransaction.getTransactionId().equals(transactionId)) {
@@ -107,7 +128,12 @@ public class TransactionList {
         return true;
     }
 
-    //: Remove a transaction using its ID
+    /**
+     * Deletes the transaction with the specified ID.
+     *
+     * @param transactionId the ID of the transaction to delete
+     * @return {@code true} if the transaction was deleted; {@code false} if it was not found
+     */
     public boolean deleteTransaction(String transactionId) {
         Transaction transaction = findTransactionById(transactionId);
         return transaction != null && transactions.remove(transaction);
@@ -117,6 +143,12 @@ public class TransactionList {
     // -----------Filter methods-----------
 
     // Find transactions by category
+    /**
+     * Finds transactions assigned to the specified category.
+     *
+     * @param category the category to match, ignoring case
+     * @return matching transactions
+     */
     public ArrayList<Transaction> findByCategory(String category) {
         ArrayList<Transaction> results = new ArrayList<>();
 
@@ -129,7 +161,12 @@ public class TransactionList {
         return results;
     }
 
-    // Find transactions by wallet ID
+    /**
+     * Finds transactions associated with the specified wallet.
+     *
+     * @param walletId the wallet ID to match
+     * @return matching transactions
+     */
     public ArrayList<Transaction> findByWallet(String walletId) {
         ArrayList<Transaction> results = new ArrayList<>();
 
@@ -142,7 +179,13 @@ public class TransactionList {
         return results;
     }
 
-    // Find transactions within a date range
+    /**
+     * Finds transactions whose dates fall within an inclusive range.
+     *
+     * @param start the first date to include
+     * @param end the last date to include
+     * @return transactions within the date range
+     */
     public ArrayList<Transaction> findByDateRange(LocalDate start, LocalDate end) {
         ArrayList<Transaction> results = new ArrayList<>();
 
@@ -157,8 +200,12 @@ public class TransactionList {
         return results;
     }
 
-
     // -----------CSV IO Handling-----------
+    /**
+     * Loads transactions from the configured CSV file.
+     *
+     * @throws IOException if the file cannot be read or contains an invalid transaction row
+     */
     public void loadTransactions() throws IOException {
         ArrayList<Transaction> loaded = new ArrayList<>();
 
@@ -225,9 +272,9 @@ public class TransactionList {
             lines.add(line);
         }
 
-
         //Create the users folder if it doesn't exist
         Files.createDirectories(filePath.getParent());
+
         // Write all rows/transactions to the CSV file
         Files.write(filePath, lines, StandardCharsets.UTF_8);
     }

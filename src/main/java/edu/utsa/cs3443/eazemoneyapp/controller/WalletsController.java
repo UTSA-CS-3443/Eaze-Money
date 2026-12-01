@@ -30,6 +30,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Controls the wallets view, including wallet summary information,
+ * responsive wallet cards, and wallet creation, editing, and deletion.
+ */
 public class WalletsController extends BaseController {
     private static final int MAX_WALLETS_PER_ROW = 4;
     private static final double MIN_WALLET_CARD_WIDTH = 230;
@@ -44,6 +48,9 @@ public class WalletsController extends BaseController {
     private List<Wallet> wallets = List.of();
     private int walletGridColumnCount;
 
+    /**
+     * Initializes the wallet grid and adjusts its layout when the available width changes.
+     */
     @FXML
     private void initialize() {
         walletsGrid.setMaxWidth(Double.MAX_VALUE);
@@ -51,6 +58,10 @@ public class WalletsController extends BaseController {
         updateWalletGrid();
     }
 
+    /**
+     * Loads the current account's wallets and refreshes the summary and wallet cards.
+     * Displays an error if no account is signed in or wallet data cannot be loaded.
+     */
     @Override
     public void onShow() {
         if (getAccount() == null) {
@@ -79,6 +90,9 @@ public class WalletsController extends BaseController {
         }
     }
 
+    /**
+     * Opens the wallet editor and adds a new wallet when the user saves the form.
+     */
     @FXML
     private void onAddWallet() {
         if (getAccount() == null) {
@@ -98,6 +112,11 @@ public class WalletsController extends BaseController {
         });
     }
 
+    /**
+     * Opens the wallet editor and updates the selected wallet when the user saves.
+     *
+     * @param selected the wallet to edit
+     */
     private void onEditWallet(Wallet selected) {
         showWalletEditor(selected.getWalletName(),
                 Double.toString(selected.getStartingBalance())).ifPresent(details -> {
@@ -116,6 +135,11 @@ public class WalletsController extends BaseController {
         });
     }
 
+    /**
+     * Confirms and deletes the selected wallet if it has no associated transactions.
+     *
+     * @param selected the wallet to delete
+     */
     private void onDeleteWallet(Wallet selected) {
         if (!Dialogs.confirm("Are you sure you want to delete wallet \""
                 + selected.getWalletName() + "\"?")) {
@@ -139,10 +163,16 @@ public class WalletsController extends BaseController {
         }
     }
 
+    /**
+     * Reloads wallet data and refreshes the wallets view.
+     */
     private void refreshWallets() {
         onShow();
     }
 
+    /**
+     * Updates the wallet count and total balance labels.
+     */
     private void updateSummary() {
         int walletCount = wallets.size();
         walletCountLabel.setText(walletCount + (walletCount == 1 ? " wallet" : " wallets"));
@@ -155,6 +185,9 @@ public class WalletsController extends BaseController {
         totalBalanceLabel.setText(formatBalance(total));
     }
 
+    /**
+     * Calculates the number of wallet card columns and redraws the wallet grid.
+     */
     private void updateWalletGrid() {
         double width = walletsGrid.getWidth();
         int columns = width <= 0 ? 1 : (int) ((width + WALLET_CARD_GAP)
@@ -180,6 +213,9 @@ public class WalletsController extends BaseController {
         renderWalletCards();
     }
 
+    /**
+     * Removes existing wallet cards and renders cards for the currently loaded wallets.
+     */
     private void renderWalletCards() {
         walletsGrid.getChildren().clear();
         emptyWalletsLabel.setVisible(wallets.isEmpty());
@@ -191,6 +227,12 @@ public class WalletsController extends BaseController {
         }
     }
 
+    /**
+     * Creates the JavaFX view component for a wallet.
+     *
+     * @param wallet the wallet to display
+     * @return the wallet card component
+     */
     private VBox createWalletCard(Wallet wallet) {
         BigDecimal startingBalance = BigDecimal.valueOf(wallet.getStartingBalance());
         BigDecimal currentBalance = balances.getOrDefault(wallet.getWalletId(), startingBalance);
@@ -246,10 +288,22 @@ public class WalletsController extends BaseController {
         return card;
     }
 
+    /**
+     * Formats a balance change with an explicit gain or loss sign.
+     *
+     * @param change the balance change to format
+     * @return the formatted balance change
+     */
     private static String formatChange(BigDecimal change) {
         return (change.signum() >= 0 ? "+" : "-") + formatBalance(change.abs());
     }
 
+    /**
+     * Formats a monetary balance as US currency.
+     *
+     * @param balance the balance to format
+     * @return the balance formatted as US currency
+     */
     private static String formatBalance(BigDecimal balance) {
         NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
         formatter.setMinimumFractionDigits(2);
@@ -311,5 +365,11 @@ public class WalletsController extends BaseController {
         return dialog.showAndWait();
     }
 
+    /**
+     * Holds the name and starting balance entered in the wallet editor.
+     *
+     * @param name the wallet name
+     * @param startingBalance the starting balance
+     */
     public record WalletDetails(String name, double startingBalance) { }
 }

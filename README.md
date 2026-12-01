@@ -48,4 +48,13 @@ https://drive.google.com/file/d/1HqDYR_pgxXF-rQFELVr5y_Br-zKUzSF4/view?usp=drive
 
 Alternatively, open the project in IntelliJ IDEA, allow Maven to import dependencies, and run the `App` main class from `src/main/java/edu/utsa/cs3443/eazemoneyapp/App.java`.
 
+## Sample Data
+
+The project includes sample data for demonstration with two accounts:
+
+- `jdoe` — 240 transaction entries, 10 budgets, and 3 wallets, stored in `data/u1001/`. Log in with username `jdoe` and password `pass1234`.
+- `asmith` — 5 transaction entries, 3 budgets, and 2 wallets, stored in `data/u1002/`. Log in with username `asmith` and password `pass5678`.
+
+You can also create a new account to test the app with your own data.
+
 ## Known Issues
