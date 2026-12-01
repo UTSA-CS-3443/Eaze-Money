@@ -18,16 +18,17 @@
             <VBox maxWidth="586.0" spacing="16.0" styleClass="onboarding-card">
                <children>
                   <Label styleClass="auth-title" text="Add your first wallet" />
-                  <Label styleClass="auth-subtitle" text="A wallet is where your money lives: cash, a bank account, a card." wrapText="true" />
+                  <Label minHeight="-Infinity" styleClass="auth-subtitle" text="A wallet is any place you keep money: cash, a bank account or a card. All wallets work the same way, and the name is just a label for you." wrapText="true" />
                   <Label fx:id="walletCountLabel" styleClass="auth-label" text="Wallets added" />
                   <VBox fx:id="walletRows" />
                   <Label styleClass="auth-label" text="Wallet name" />
-                  <TextField fx:id="walletNameField" promptText="e.g. Checking" />
+                  <TextField fx:id="walletNameField" promptText="e.g. Cash, Chase Checking, Savings" />
                   <Label styleClass="auth-label" text="Starting balance ($)" />
                   <TextField fx:id="balanceField" onAction="#onAddWallet" promptText="0.00" />
                   <Label fx:id="errorLabel" styleClass="auth-error" visible="false" wrapText="true" />
                   <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAddWallet" styleClass="button-secondary" text="+ Add wallet" />
                   <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onContinue" styleClass="button-primary" text="Continue to Dashboard" />
+                  <Label maxWidth="1.7976931348623157E308" minHeight="-Infinity" styleClass="auth-subtitle" text="Not sure yet? You can continue without a wallet and add or edit wallets anytime on the Wallets page." wrapText="true" />
                </children>
             </VBox>
          </children>
