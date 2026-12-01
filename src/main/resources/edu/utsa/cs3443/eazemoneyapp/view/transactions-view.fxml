@@ -27,15 +27,40 @@
 
         <Button text="+ Add Transaction"
                 fx:id="addTransactionButton"
+                minWidth="-Infinity"
                 styleClass="button-primary"/>
 
         <Button text="Edit Selected"
                 fx:id="editTransactionButton"
+                minWidth="-Infinity"
                 styleClass="button-secondary"/>
 
         <Button text="Delete Selected"
                 fx:id="deleteTransactionButton"
+                minWidth="-Infinity"
                 styleClass="button-secondary"/>
+    </HBox>
+
+
+    <!-- Search and filter controls -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+
+        <TextField fx:id="searchField"
+                   promptText="Search transactions..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="categoryFilter"
+                  promptText="All Categories"
+                  prefWidth="150"/>
+
+        <ComboBox fx:id="walletFilter"
+                  promptText="All Wallets"
+                  prefWidth="140"/>
+
+        <ComboBox fx:id="typeFilter"
+                  promptText="All Types"
+                  prefWidth="130"/>
+
     </HBox>
 
     <!-- Transactions table -->
