@@ -10,7 +10,12 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.nio.charset.StandardCharsets;
-
+/**
+ * Manages a collection of transactions and provides methods
+ * for adding, retrieving, updating, deleting, and filtering
+ * transactions. Handles loading and saving transaction data
+ * using a CSV file.
+ */
 public class TransactionList {
     private ArrayList<Transaction> transactions;
     private Path filePath;
@@ -29,7 +34,11 @@ public class TransactionList {
 
     // -----------CRUD Operations-----------
 
-    // CREATE: Add a new transaction
+    /** CREATE: Add a new transaction
+     *
+     * @param transaction
+     * @return true if the transaction was added successfully,
+     */
     public boolean addTransaction(Transaction transaction) {
         // Check whether the transaction ID already exists
         for (Transaction existing : transactions) {
@@ -43,6 +52,10 @@ public class TransactionList {
         return true;
     }
 
+    /** Generates the next available unique transaction ID.
+     *
+     * @return the next available transaction ID
+     */
     public String nextTransactionId() {
         int nextNumber = 1;
         for (Transaction transaction : transactions) {
@@ -68,6 +81,11 @@ public class TransactionList {
         return new ArrayList<>(transactions);
     }
 
+    /** Searches for a transaction using its unique ID.
+     *
+     * @param id
+     * @return the matching transaction, or null if not found
+     */
     public Transaction findTransactionById(String id) {
         for (Transaction transaction : transactions) {
             if (transaction.getTransactionId().equals(id)) {
@@ -180,6 +198,11 @@ public class TransactionList {
         transactions.addAll(loaded);
     }
 
+    /**
+     * Saves the current transaction list to the CSV file.
+     *
+     * @throws IOException if an error occurs while writing to the file
+     */
     public void saveTransactions() throws IOException {
 
         List<String> lines = new ArrayList<>();
@@ -209,7 +232,13 @@ public class TransactionList {
         Files.write(filePath, lines, StandardCharsets.UTF_8);
     }
 
-    // Handle commas and quotation marks in text fields
+    /**
+     * Escapes commas, quotation marks, and newline characters
+     * in a text value for CSV formatting.
+     *
+     * @param value the text value to format
+     * @return the CSV-formatted text value
+     */
     private String escapeCsv(String value) {
         if (value.contains(",") || value.contains("\"")
                 || value.contains("\n")) {
@@ -218,6 +247,14 @@ public class TransactionList {
         return value;
     }
 
+
+    /**
+     * Parses a CSV line into individual values while handling
+     * quoted fields and escaped quotation marks.
+     *
+     * @param line the CSV line to parse
+     * @return an array containing the parsed values
+     */
     private String[] parseCsvLine(String line) {
         List<String> values = new ArrayList<>();
         StringBuilder current = new StringBuilder();
