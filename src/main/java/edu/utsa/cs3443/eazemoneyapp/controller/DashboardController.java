@@ -25,56 +25,79 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+/**
+ * Controls the dashboard view and populates its account balance,
+ * income, expense, and monthly chart data.
+ */
 public class DashboardController extends BaseController {
-    private static final double CASH_FLOW_TICK_UNIT = 500;
+    private static final double CASH_FLOW_TICK_UNIT = 500; // set tick unit for the bar chart
     private static final DateTimeFormatter MONTH_FORMATTER =
-            DateTimeFormatter.ofPattern("MMM yy", Locale.US);
+            DateTimeFormatter.ofPattern("MMM yy", Locale.US); // month formatting in charts
 
+    // Top row summary labels
     @FXML private Label totalIncomeLabel;
     @FXML private Label totalExpenseLabel;
+
+    // Middle row bar chart
     @FXML private BarChart<String, Number> incomeExpenseChart;
     @FXML private CategoryAxis monthAxis;
     @FXML private NumberAxis amountAxis;
+
+    // Bottom row line chart
     @FXML private LineChart<String, Number> balanceTrendChart;
     @FXML private CategoryAxis balanceMonthAxis;
     @FXML private NumberAxis balanceAxis;
 
+    /**
+     * Loads the signed-in account's dashboard data and updates the dashboard labels and charts.
+     * Displays an error if no account is signed in or if the data cannot be loaded.
+     */
     @Override
     public void onShow() {
+        // Check account sign in
         Account account = getAccount();
         if (account == null) {
             showError("Please sign in to view your dashboard.");
             return;
         }
 
+        // Set default top row summary label texts
         totalIncomeLabel.setText("Unavailable");
         totalExpenseLabel.setText("Unavailable");
+
+        // Construct the dashboard
         Dashboard dashboard = new Dashboard(account.getUserID());
         try {
-            BigDecimal currentBalance = dashboard.getCurrentBalance();
+            // Set top row labels
             BigDecimal totalIncome = dashboard.getTotalIncome();
             BigDecimal totalExpense = dashboard.getTotalExpense();
             totalIncomeLabel.setText(formatAmount(totalIncome));
             totalExpenseLabel.setText(formatAmount(totalExpense));
 
+            // Create middle row bar chart
             YearMonth lastMonth = YearMonth.now();
             YearMonth firstMonth = lastMonth.minusMonths(11);
             Map<YearMonth, Dashboard.MonthlyIncomeExpense> monthlyTotals =
                     dashboard.getMonthlyIncomeExpense(firstMonth, lastMonth);
             populateIncomeExpenseChart(monthlyTotals);
 
+            // Create bottom row line chart
+            BigDecimal currentBalance = dashboard.getCurrentBalance();
             TransactionList transactionList = new TransactionList(account.getUserID());
             transactionList.loadTransactions();
-            populateBalanceTrend(currentBalance, transactionList.getTransactions(),
-                    firstMonth, lastMonth);
+            populateBalanceTrend(currentBalance, transactionList.getTransactions(), firstMonth, lastMonth);
         } catch (IOException e) {
             showError("Could not load dashboard data: " + e.getMessage());
         }
 
     }
 
-    private void populateIncomeExpenseChart(
-            Map<YearMonth, Dashboard.MonthlyIncomeExpense> monthlyTotals) {
+    /**
+     * Populates the income and expense bar chart for the supplied monthly totals.
+     *
+     * @param monthlyTotals the income and expense totals grouped by month
+     */
+    private void populateIncomeExpenseChart(Map<YearMonth, Dashboard.MonthlyIncomeExpense> monthlyTotals) {
         XYChart.Series<String, Number> incomeSeries = new XYChart.Series<>();
         incomeSeries.setName("Income");
 
@@ -111,6 +134,14 @@ public class DashboardController extends BaseController {
         incomeExpenseChart.getData().setAll(List.of(incomeSeries, expenseSeries));
     }
 
+    /**
+     * Populates the monthly balance trend chart using the current balance and transactions.
+     *
+     * @param currentBalance the account's current balance
+     * @param transactions the account transactions used to calculate monthly balances
+     * @param firstMonth the first month to include in the trend
+     * @param lastMonth the last month to include in the trend
+     */
     private void populateBalanceTrend(BigDecimal currentBalance, List<Transaction> transactions,
                                       YearMonth firstMonth, YearMonth lastMonth) {
         BigDecimal startingBalance = currentBalance;
@@ -146,10 +177,21 @@ public class DashboardController extends BaseController {
         balanceTrendChart.getData().setAll(List.of(balanceSeries));
     }
 
+    /**
+     * Creates a currency number converter that displays two fraction digits.
+     *
+     * @return a converter for formatting currency values
+     */
     private StringConverter<Number> currencyConverter() {
         return currencyConverter(2);
     }
 
+    /**
+     * Creates a currency number converter with the specified number of fraction digits.
+     *
+     * @param fractionDigits the number of digits to display after the decimal point
+     * @return a converter for formatting currency values
+     */
     private StringConverter<Number> currencyConverter(int fractionDigits) {
         NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(Locale.US);
         currencyFormat.setMinimumFractionDigits(fractionDigits);
@@ -167,6 +209,12 @@ public class DashboardController extends BaseController {
         };
     }
 
+    /**
+     * Formats a monetary amount as US currency with two decimal places.
+     *
+     * @param amount the amount to format
+     * @return the amount formatted as US currency
+     */
     private String formatAmount(BigDecimal amount) {
         NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(Locale.US);
         currencyFormat.setMinimumFractionDigits(2);
