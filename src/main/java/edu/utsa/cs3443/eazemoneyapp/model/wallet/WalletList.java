@@ -58,10 +58,21 @@ public class WalletList {
         }
     }
 
+    /**
+     * Gets the ID of the user associated with this wallet list.
+     *
+     * @return the user ID, or {@code null} if no user ID has been set
+     */
     public String getUserId() {
         return userId;
     }
 
+    /**
+     * Sets the ID of the user associated with this wallet list.
+     *
+     * @param userId the user ID
+     * @throws IllegalArgumentException if {@code userId} is {@code null} or blank
+     */
     public void setUserId(String userId) {
         if (userId == null || userId.trim().isEmpty()) {
             throw new IllegalArgumentException("userId must not be blank.");
@@ -106,7 +117,12 @@ public class WalletList {
         return !transactionList.findByWallet(walletId).isEmpty();
     }
 
-    /** @return the wallet with this id, or null if there is none */
+    /**
+     * Finds a wallet by its ID.
+     *
+     * @param walletId the wallet ID to find
+     * @return the matching wallet, or {@code null} if there is none
+     */
     public Wallet findWalletById(String walletId) {
         for (Wallet w : wallets) {
             if (w.getWalletId().equals(walletId)) {
@@ -116,11 +132,23 @@ public class WalletList {
         return null;
     }
 
-    /** True if a wallet with this name already exists (ignores upper/lower case). */
+    /**
+     * Checks whether a wallet with the specified ID exists.
+     *
+     * @param walletId the wallet ID to check
+     * @return {@code true} if a matching wallet exists; {@code false} otherwise
+     */
     public boolean isWalletExists(String walletId) {
         return this.findWalletById(walletId) != null;
     }
 
+    /**
+     * Adds a wallet with a unique ID and saves the wallet list to disk.
+     *
+     * @param wallet the wallet to add
+     * @throws IOException if the wallet list cannot be saved
+     * @throws IllegalArgumentException if the wallet is {@code null} or has an existing ID
+     */
     public void addWallet(Wallet wallet) throws IOException {
         if (wallet == null || findWalletById(wallet.getWalletId()) != null) {
             throw new IllegalArgumentException("Wallet must have a unique ID.");
@@ -134,6 +162,11 @@ public class WalletList {
         }
     }
 
+    /**
+     * Generates the next available wallet ID.
+     *
+     * @return the new wallet ID
+     */
     public String nextWalletId() {
         int max = 1000;
         for (Wallet w : wallets) {
@@ -152,7 +185,10 @@ public class WalletList {
     /**
      * Saves changes made to a wallet that is already in the list
      * (call it after using the wallet's setters).
-     * @return false if no wallet with that id exists
+     *
+     * @param wallet the wallet containing the updated values
+     * @return {@code false} if no wallet with that ID exists
+     * @throws IOException if the wallet list cannot be saved
      */
     public boolean updateWallet(Wallet wallet) throws IOException {
         for (int i = 0; i < wallets.size(); i++) {
@@ -171,7 +207,13 @@ public class WalletList {
         return false;
     }
 
-    /** @return false if no wallet with that id exists */
+    /**
+     * Deletes the wallet with the specified ID and saves the updated list.
+     *
+     * @param walletId the ID of the wallet to delete
+     * @return {@code true} if the wallet was deleted; {@code false} if it was not found
+     * @throws IOException if the wallet list cannot be saved
+     */
     public boolean deleteWallet(String walletId) throws IOException {
         int index = -1;
         for (int i = 0; i < wallets.size(); i++) {
@@ -194,6 +236,12 @@ public class WalletList {
         return true;
     }
 
+    /**
+     * Gets the file path for the current user's wallet CSV.
+     *
+     * @return the wallet CSV path
+     * @throws IllegalStateException if no user ID has been set
+     */
     private Path getFilePath() {
         if (userId == null) {
             throw new IllegalStateException("WalletList userId must be set before accessing its file.");
@@ -201,6 +249,11 @@ public class WalletList {
         return Paths.get("data", userId, "wallets.csv");
     }
 
+    /**
+     * Writes all loaded wallets to the user's wallet CSV file.
+     *
+     * @throws IOException if the file or parent directory cannot be written
+     */
     private void saveWalletToFile() throws IOException {
         List<String> lines = new ArrayList<>();
         lines.add(HEADER);
