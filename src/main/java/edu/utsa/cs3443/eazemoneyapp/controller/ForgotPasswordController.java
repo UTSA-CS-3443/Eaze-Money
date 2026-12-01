@@ -12,30 +12,42 @@ import javafx.scene.control.TextField;
 import java.io.IOException;
 
 /**
- *
+ * Controller for the Forgot password page ({@code forgot-password-view.fxml}).
+ * Lets a user set a new password by entering their username, then sends them back to Sign in.
  */
 public class ForgotPasswordController extends BaseController {
-    /**
-     * Called every time this page is shown. Reload data from the Account
-     * and refresh tables, labels and charts here.
-     */
 
     @FXML private Label errorLabel;
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
     @FXML private PasswordField confirmPasswordField;
 
+    /**
+     * Shows an error message under the form.
+     *
+     * @param message the text to show
+     */
     @FXML private void showFormError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
         errorLabel.setManaged(true);
     }
 
+    /** Hides the error message so it takes no space. */
     @FXML private void hideFormError() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /** Goes back to the Login page ("Back" link). */
+    @FXML private void onBack() { Navigator.showPage(Page.LOGIN);}
+
+
+    /**
+     * Saves the new password ("Save new password" button).
+     * On success, shows a confirmation popup and opens the Sign in page.
+     * On failure, shows the reason and clears both password fields.
+     */
     @FXML private void onSave() {
         hideFormError();
 
@@ -49,7 +61,7 @@ public class ForgotPasswordController extends BaseController {
                 confirmPasswordField.clear();
                 return;
             }
-            Dialogs.showInfo("Password has updated. Please sign in with your new password.");
+            Dialogs.showInfo("Your password has been updated. Please sign in with your new password.");
             Navigator.showPage(Page.LOGIN);
 
         } catch (IOException e) {
@@ -57,6 +69,9 @@ public class ForgotPasswordController extends BaseController {
         }
     }
 
+    /**
+     * Called every time the Forgot password page is shown. Clears the form.
+     */
     @Override
     public void onShow() {
         usernameField.clear();

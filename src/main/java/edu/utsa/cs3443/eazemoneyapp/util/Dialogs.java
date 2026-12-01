@@ -23,6 +23,11 @@ public final class Dialogs {
         build(AlertType.INFORMATION, "Information", message).showAndWait();
     }
 
+    /** Shows an information pop-up with a custom window title, e.g. "Terms of Service". */
+    public static void showInfo(String title, String message) {
+        build(AlertType.INFORMATION, title, message).showAndWait();
+    }
+
     /** Shows a warning pop-up, e.g. for a budget that has been exceeded. */
     public static void showWarning(String message) {
         build(AlertType.WARNING, "Warning", message).showAndWait();
@@ -42,5 +47,15 @@ public final class Dialogs {
         alert.setContentText(message);
         alert.initOwner(Navigator.getStage());   // pop-up stays on top of the main window
         return alert;
+    }
+
+    /** Shows the Terms of Service in a popup. */
+    public static void showTerms() {
+        Dialogs.showInfo("Terms of Service", "Eaze Money is a class project for CS3443. Use it to track your own spending, it gives no financial advice.");
+    }
+
+    /** Shows the Privacy Policy in a popup. */
+    public static void showPrivacy() {
+        Dialogs.showInfo("Privacy Policy", "All your data is saved as files on this computer. Nothing is sent to the internet.");
     }
 }
