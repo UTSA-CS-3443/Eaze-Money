@@ -296,65 +296,103 @@
 /* ===== Dashboard (Vinh) ===== */
 
 .dashboard-page {
-    -fx-spacing: 16px;
-}
-
-.dashboard-top {
     -fx-spacing: 18px;
+    -fx-background-color: -bg;
 }
 
-.dashboard-summary-card {
-    -fx-background-color: -color3;
-    -fx-background-radius: 12px;
-    -fx-padding: 24px;
-    -fx-min-height: 120px;
+.dashboard-header {
     -fx-alignment: center-left;
 }
 
-.dashboard-summary-card .label {
-    -fx-text-fill: -color-white;
+.dashboard-subtitle,
+.dashboard-section-subtitle {
+    -fx-text-fill: -muted;
+    -fx-font-size: 14px;
+}
+
+.dashboard-summary-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-min-height: 112;
+    -fx-alignment: center-left;
 }
 
 .dashboard-summary-title {
-    -fx-font-size: 16px;
+    -fx-text-fill: -muted;
+    -fx-font-size: 14px;
 }
 
-.dashboard-summary-value {
-    -fx-font-size: 24px;
+.dashboard-income-summary-value,
+.dashboard-expense-summary-value {
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
 }
 
-.dashboard-middle {
-    -fx-background-color: -color-white;
-    -fx-background-radius: 12px;
-    -fx-padding: 12px;
+.dashboard-income-summary-value {
+    -fx-text-fill: #228847;
 }
 
-.dashboard-middle .default-color0.chart-bar {
+.dashboard-expense-summary-value {
+    -fx-text-fill: #CC3D3D;
+}
+
+.dashboard-cashflow-panel,
+.dashboard-balance-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+}
+
+.dashboard-cashflow-panel,
+.dashboard-balance-panel {
+    -fx-min-height: 250;
+}
+
+.dashboard-section-title {
+    -fx-text-fill: -ink;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.dashboard-chart {
+    -fx-padding: 8 0 0 0;
+}
+
+.dashboard-chart .default-color0.chart-bar {
     -fx-bar-fill: #2ecc71;
-    -fx-scale-x: 0.5;
 }
 
-.dashboard-middle .default-color1.chart-bar {
+.dashboard-chart .default-color1.chart-bar {
     -fx-bar-fill: #e74c3c;
-    -fx-scale-x: 0.5;
 }
 
-.dashboard-middle .chart-vertical-grid-lines {
-    -fx-stroke: transparent;
+.dashboard-chart .chart-vertical-grid-lines,
+.dashboard-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #E8ECEB;
 }
 
-.dashboard-middle .default-color0.chart-legend-item-symbol {
+.dashboard-chart .default-color0.chart-legend-item-symbol {
     -fx-background-color: #2ecc71;
 }
 
-.dashboard-middle .default-color1.chart-legend-item-symbol {
+.dashboard-chart .default-color1.chart-legend-item-symbol {
     -fx-background-color: #e74c3c;
 }
 
-.dashboard-bottom {
-    -fx-background-color: -color5;
-    -fx-background-radius: 12px;
+.dashboard-chart .default-color0.chart-series-line {
+    -fx-stroke: -primary;
+    -fx-stroke-width: 3px;
+}
+
+.dashboard-chart .default-color0.chart-line-symbol {
+    -fx-background-color: -primary, white;
+    -fx-background-radius: 6px;
+    -fx-padding: 4px;
 }
 
 /* ===== Auth page (Thanh) ===== */
