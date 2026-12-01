@@ -1,0 +1,98 @@
+/*
+ * Styles for the Budgets page only (loaded by budgets-view.fxml).
+ * Kept in its own file so it does not conflict with changes to style.css.
+ */
+
+.budgets-subtitle {
+    -fx-text-fill: #777777;
+    -fx-font-size: 14px;
+}
+
+/* ---------- bigger text in the table ---------- */
+
+.budgets-table {
+    -fx-font-size: 15px;
+}
+
+.budgets-table .column-header .label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.budgets-table .table-row-cell {
+    -fx-cell-size: 54px;
+}
+
+.budget-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.budget-details {
+    -fx-font-size: 12px;
+    -fx-text-fill: #777777;
+}
+
+.budgets-table .table-row-cell:selected .budget-details {
+    -fx-text-fill: #EEEEEE;
+}
+
+.budgets-table .table-cell {
+    -fx-alignment: center-left;
+}
+
+/* ---------- progress bars ---------- */
+
+.budgets-table .progress-bar {
+    -fx-pref-height: 16px;
+}
+
+.budgets-table .progress-bar > .track {
+    -fx-background-color: #E6E6E6;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+}
+
+.budgets-table .progress-bar > .bar {
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-padding: 0.45em;
+}
+
+.budgets-table .progress-bar.status-ok > .bar   { -fx-background-color: #2E9D5B; }
+.budgets-table .progress-bar.status-near > .bar { -fx-background-color: #E0B000; }
+.budgets-table .progress-bar.status-over > .bar { -fx-background-color: #D64541; }
+
+.progress-percent {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555555;
+}
+
+/* ---------- status labels: green / yellow / red ---------- */
+
+.status-badge {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 12px;
+}
+
+.status-badge.status-ok {
+    -fx-background-color: #DDF3E6;
+    -fx-text-fill: #1E6B3E;
+}
+
+.status-badge.status-near {
+    -fx-background-color: #FFF1B8;
+    -fx-text-fill: #7A5A00;
+}
+
+.status-badge.status-over {
+    -fx-background-color: #FBDADA;
+    -fx-text-fill: #B3261E;
+}
+
+/* keep the colours readable when a row is selected */
+.budgets-table .table-row-cell:selected .progress-percent {
+    -fx-text-fill: white;
+}

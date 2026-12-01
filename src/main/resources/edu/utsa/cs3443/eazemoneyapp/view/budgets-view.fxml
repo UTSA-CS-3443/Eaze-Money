@@ -8,28 +8,34 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Budgets page: CRUD buttons on the left, then the table of the user's budgets.
+     Styles for the progress bars, status colours and larger text are in css/budgets.css. -->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="edu.utsa.cs3443.eazemoneyapp.controller.BudgetsController"
-      spacing="20" fillWidth="true">
+      stylesheets="@../css/budgets.css"
+      styleClass="budgets-page"
+      spacing="16" fillWidth="true">
     <padding>
         <Insets top="25" right="30" bottom="25" left="30" />
     </padding>
 
-    <!-- Header with the Create / Update / Delete buttons -->
+    <!-- Header -->
+    <VBox spacing="5">
+        <Label text="Budgets" styleClass="page-title" />
+        <Label text="Spending is counted for the current week, month or year of each budget. Near limit = 80% or more spent."
+               styleClass="budgets-subtitle" wrapText="true" />
+    </VBox>
+
+    <!-- Create / Update / Delete buttons, on the far left -->
     <HBox alignment="CENTER_LEFT" spacing="10">
-        <VBox spacing="5" HBox.hgrow="ALWAYS">
-            <Label text="Budgets" styleClass="page-title" />
-            <Label text="Spending is counted for the current week, month or year of each budget"
-                   style="-fx-text-fill: #888888;" wrapText="true" />
-        </VBox>
+        <Button text="+ Add Budget" styleClass="button-primary" onAction="#onAdd" minWidth="-Infinity" />
         <Button fx:id="editButton" text="Edit" styleClass="button-secondary" onAction="#onEdit" minWidth="-Infinity" />
         <Button fx:id="deleteButton" text="Delete" styleClass="button-secondary" onAction="#onDelete" minWidth="-Infinity" />
-        <Button text="+ Add Budget" styleClass="button-primary" onAction="#onAdd" minWidth="-Infinity" />
     </HBox>
 
     <!-- Current budgets (select a row, then Edit or Delete; double-click a row to edit) -->
-    <TableView fx:id="budgetsTable" VBox.vgrow="ALWAYS">
+    <TableView fx:id="budgetsTable" styleClass="budgets-table" VBox.vgrow="ALWAYS">
         <placeholder>
             <Label text="No budgets yet. Click &quot;+ Add Budget&quot; to create one." />
         </placeholder>
@@ -37,13 +43,13 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
         </columnResizePolicy>
         <columns>
-            <TableColumn fx:id="nameColumn" text="Budget" prefWidth="160" />
-            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="120" />
-            <TableColumn fx:id="periodColumn" text="Period" prefWidth="90" />
-            <TableColumn fx:id="amountColumn" text="Amount" prefWidth="90" />
-            <TableColumn fx:id="spentColumn" text="Spent" prefWidth="90" />
-            <TableColumn fx:id="remainingColumn" text="Remaining" prefWidth="100" />
-            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100" />
+            <TableColumn fx:id="nameColumn" text="Budget" prefWidth="190" minWidth="150" />
+            <TableColumn fx:id="amountColumn" text="Amount" prefWidth="95" minWidth="85" />
+            <TableColumn fx:id="spentColumn" text="Spent" prefWidth="95" minWidth="85" />
+            <TableColumn fx:id="remainingColumn" text="Left" prefWidth="95" minWidth="85" />
+            <TableColumn fx:id="progressColumn" text="Progress" prefWidth="160" minWidth="130" />
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="140" minWidth="140" />
+            <TableColumn fx:id="daysLeftColumn" text="Days left" prefWidth="120" minWidth="115" />
         </columns>
     </TableView>
 </VBox>
