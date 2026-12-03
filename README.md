@@ -10,7 +10,7 @@ Siddhant Kapoor: https://github.com/Siddkap
 Luna Jaimes Sesmas: https://github.com/LunaJaimes  
 
 ## UML Diagram
-(To be updated)
+https://drive.google.com/file/d/1b3LYfcRm3XfE2g7q2d0N5OXGJWW0jWt7/view?usp=sharing
 
 ## Video Demo
 https://drive.google.com/file/d/1HqDYR_pgxXF-rQFELVr5y_Br-zKUzSF4/view?usp=drive_link
@@ -56,5 +56,3 @@ The project includes sample data for demonstration with two accounts:
 - `asmith` — 5 transaction entries, 3 budgets, and 2 wallets, stored in `data/u1002/`. Log in with username `asmith` and password `pass5678`.
 
 You can also create a new account to test the app with your own data.
-
-## Known Issues

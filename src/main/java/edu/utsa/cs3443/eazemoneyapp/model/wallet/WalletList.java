@@ -85,11 +85,6 @@ public class WalletList {
         return Collections.unmodifiableList(wallets);
     }
 
-    /** Read-only view retained for callers using the previous accessor name. */
-    public List<Wallet> getAll() {
-        return getWallets();
-    }
-
     /** Loads a user's wallets and returns their balances after applying transactions. */
     public Map<String, BigDecimal> loadWalletBalances(String userId) throws IOException {
         reloadWallets(userId);
